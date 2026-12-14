@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;1,300&display=swap');
+
+* { box-sizing: border-box; }
+html { background: #000; color: #eee8df; color-scheme: dark; }
+body { margin: 0; font: 300 1rem Spectral, Georgia, serif; }
+main {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: minmax(0, auto) auto;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(0rem, 1vh, 1rem);
+  padding: 64px 0 32px;
+  animation: emerge 2.2s ease both;
+}
+@keyframes emerge { from { opacity: 0; } }
+canvas {
+  display: block;
+  width: min(98vw, 1460px, 131svh);
+  height: auto;
+  aspect-ratio: 1200 / 660;
+  touch-action: none;
+  user-select: none;
+}
+button, a { color: inherit; font: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+.back, .sound {
+  position: absolute;
+  z-index: 1;
+  top: max(10px, env(safe-area-inset-top));
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: .875rem;
+  color: #b6afa3;
+}
+.back { left: max(10px, env(safe-area-inset-left)); text-decoration: none; font-style: italic; }
+.sound { right: max(10px, env(safe-area-inset-right)); }
+.hold {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  padding: 10px 18px 20px;
+  touch-action: none;
+  user-select: none;
+}
+.hold::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 68px;
+  height: 1px;
+  background: #b2c4b9;
+  transform: scaleX(var(--memory, 0));
+  opacity: .7;
+}
+.title { font-size: clamp(1.85rem, 4.2vw, 3.5rem); line-height: 1.1; font-style: italic; }
+#instruction { color: #b6afa3; }
+:focus-visible { outline: 1px solid #eee8df; outline-offset: 3px; }
+@media (max-width: 600px) and (orientation: portrait) {
+  main { gap: 24px; }
+  canvas { width: 100%; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  main { gap: 0; padding: 36px 0 10px; }
+  canvas { width: min(84vw, 124svh); }
+  .title { font-size: 1.65rem; }
+  .hold { padding: 3px 12px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { main { animation: none; } }
+
+.exhibit-label { width: min(48ch, calc(100% - 40px)); margin: 4px auto 0; }
+.exhibit-label summary { width: fit-content; margin: 0 auto; color: #b6afa3; cursor: pointer; padding: 10px 0; }
+.exhibit-label p { line-height: 1.6; overflow-wrap: anywhere; }

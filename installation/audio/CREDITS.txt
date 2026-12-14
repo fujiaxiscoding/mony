@@ -1,0 +1,24 @@
+An Ordinary Day, c. 2026 — field recordings
+
+All four source recordings were released under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+keyboard.wav — computer_keyboard.wav, justinsalamon
+https://freesound.org/people/justinsalamon/sounds/152586/
+Desktop keyboard recorded in Barcelona.
+
+washer.wav — 16. Washing machine.wav, 16G_Panska_Sand_Nikolas
+https://freesound.org/people/16G_Panska_Sand_Nikolas/sounds/499003/
+Water and rotation inside a washing machine.
+
+playground.wav — FieldRecording-NearParkwChildren.mp3, janislylove
+https://freesound.org/people/janislylove/sounds/427873/
+Children near a playground in New York's Central Park.
+
+subway.wav — Subway Station Amb 06.wav, swelltoe77
+https://freesound.org/people/swelltoe77/sounds/160527/
+Train arrival in a New York subway station.
+
+The installation uses mono excerpts from the public previews, edited,
+level-matched and crossfaded for looping. The locations of the scenes and
+the positioning of these memories in the sound field are artistic choices.
