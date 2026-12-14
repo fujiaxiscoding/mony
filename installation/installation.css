@@ -67,7 +67,9 @@ button { background: none; border: 0; cursor: pointer; }
 }
 @media (pointer: coarse) and (orientation: portrait) and (max-width: 760px) {
   main { gap: 16px; }
-  .rotation-hint { display: block; }
+  .rotation-hint { display: grid; gap: 4px; }
+  .sound-guide .sound-hint { display: none; }
+  main:has(.sound[aria-pressed="true"]) .portrait-sound-hint { display: none; }
   canvas { width: 100%; }
 }
 @media (max-height: 520px) and (orientation: landscape) {

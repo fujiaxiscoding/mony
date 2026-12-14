@@ -263,3 +263,8 @@ Outcome: Restored the original serif styling, removed the indicator, placed the 
 > 现在这个水能不能一开始 更模糊一点 然后才慢慢看清里面东西
 
 Outcome: Added depth-dependent sediment blur and haze, with clarity increasing before the tide has moved far. The effect reverses as the tide returns and has a Canvas fallback.
+
+### Prompt 45
+> sound on for best experience 放在turn phone前面
+
+Outcome: Placed the sound recommendation above the orientation hint in portrait view and kept the sound toggle in its existing location.
