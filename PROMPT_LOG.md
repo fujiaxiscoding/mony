@@ -268,3 +268,8 @@ Outcome: Added depth-dependent sediment blur and haze, with clarity increasing b
 > sound on for best experience 放在turn phone前面
 
 Outcome: Placed the sound recommendation above the orientation hint in portrait view and kept the sound toggle in its existing location.
+
+### Prompt 46
+> 你这个根本不是水浑浊的感觉 不是这样散射的
+
+Outcome: Replaced screen-space blur with depth-dependent color attenuation and backscatter through moving concentrations of suspended sediment. Updated the Canvas fallback with a depth gradient.

@@ -69,20 +69,6 @@ void main() {
   bent.y+=.009*meniscus*(.25+.75*wake);
   float haze=(1.-smoothstep(.025,.58,tide))*submerged;
   vec4 plate=texture2D(city,bent);
-  // Suspended sediment scatters light over a wider area deeper in the water.
-  if(haze>.004) {
-    vec2 spread=vec2(.012,.022)*haze*(.82+.52*smoothstep(0.,.65,depth));
-    vec4 diffuse=plate*.12;
-    diffuse+=.14*(texture2D(city,bent+vec2(spread.x,0.))
-                 +texture2D(city,bent-vec2(spread.x,0.))
-                 +texture2D(city,bent+vec2(0.,spread.y))
-                 +texture2D(city,bent-vec2(0.,spread.y)));
-    diffuse+=.08*(texture2D(city,bent+spread)
-                 +texture2D(city,bent-spread)
-                 +texture2D(city,bent+vec2(spread.x,-spread.y))
-                 +texture2D(city,bent+vec2(-spread.x,spread.y)));
-    plate=mix(plate,diffuse,haze);
-  }
   float luma=dot(plate.rgb,vec3(.27,.58,.15));
   vec3 air=vec3(.035,.041,.04)+vec3(.095,.083,.066)*
      exp(-length((uv-vec2(.36,.24))*vec2(2.6,2.2)));
@@ -91,7 +77,23 @@ void main() {
   drowned*=.85-.27*smoothstep(.01,.7,depth);
   drowned+=vec3(.025,.058,.055)*(.35+.65*swell);
   vec3 color=mix(base,drowned,submerged);
-  color=mix(color,vec3(.076,.123,.124)*(.8+.42*swell),haze*.46);
+  // Integrate extinction through moving pockets of silt along the view ray.
+  // Surface detail loses contrast with optical path length, not image blur.
+  float sediment=0.;
+  for(int layer=0;layer<4;layer++) {
+    float z=float(layer)*.31;
+    vec2 samplePoint=(uv-vec2(.48,.32))*(1.+z*.63);
+    samplePoint*=vec2(5.6,8.1);
+    samplePoint+=vec2(z*4.3-time*(.11-z*.04),z*2.6+time*.027);
+    float concentration=noise(samplePoint)*.77+noise(samplePoint*2.17+z)*.23;
+    sediment+=smoothstep(.25,.8,concentration)*.25;
+  }
+  float path=.42+1.19*smoothstep(.025,.62,depth)
+      +.18*smoothstep(.45,.81,uv.x);
+  vec3 transmission=exp(-path*haze*(.45+sediment*2.8)*vec3(1.38,1.05,.91));
+  float overhead=exp(-length((uv-vec2(.35,.17))*vec2(1.3,2.1)));
+  vec3 backscatter=mix(vec3(.019,.035,.034),vec3(.135,.174,.132),overhead);
+  color=color*transmission+backscatter*(1.-transmission);
 
   // Fine intersecting folds give the light a shifting, broken focus.
   float folds=sin(uv.x*91.+uv.y*43.+swell*13.+time*.36)

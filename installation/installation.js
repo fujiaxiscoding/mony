@@ -1,6 +1,6 @@
 import { random, dot, line } from './city.js';
 import { makeFragments } from './fragments.js';
-import { makeWater } from './water.js?v=7';
+import { makeWater } from './water.js?v=9';
 import { makeSound } from './sound.js';
 
 const canvas = document.querySelector('canvas');
@@ -10,10 +10,6 @@ const ctx = canvas.getContext('2d', { alpha: false });
 const paintFragments = makeFragments();
 const scene = document.createElement('canvas');
 const sceneInk = scene.getContext('2d');
-const mistPlate = document.createElement('canvas');
-mistPlate.width=108;
-mistPlate.height=60;
-const mistInk=mistPlate.getContext('2d');
 const WIDTH = 1200, HEIGHT = 660;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const lowPower = (navigator.hardwareConcurrency || 8) < 5 || navigator.connection?.saveData;
@@ -155,15 +151,7 @@ function drawCanvasWater() {
   ctx.fillRect(60,35,1080,570);
   ctx.globalAlpha = 1;
 
-  if(clear<1) {
-    mistInk.clearRect(0,0,mistPlate.width,mistPlate.height);
-    mistInk.drawImage(scene,0,0,mistPlate.width,mistPlate.height);
-    ctx.globalAlpha=1-clear;
-    ctx.drawImage(mistPlate,0,0,WIDTH,HEIGHT);
-  }
-  ctx.globalAlpha=clear;
   ctx.drawImage(scene,0,0,WIDTH,HEIGHT);
-  ctx.globalAlpha=1;
   // Behind the meniscus, short bands displace only the submerged geometry.
   const wave = x => waterline + 8*Math.sin(x*.008+t*.28) + 2*Math.sin(x*.026-t*.33);
   ctx.save();
@@ -185,6 +173,12 @@ function drawCanvasWater() {
     [0,'rgba(49,90,82,'+(.28-.14*clear)+')'], [.46,'rgba(10,29,30,.43)'], [1,'rgba(2,10,12,.62)']
   ]);
   ctx.fillRect(90,60,1020,545);
+  const silt=1-clear;
+  ctx.fillStyle=gradient(ctx,0,waterline,0,584,[
+    [0,'rgba(41,56,45,'+silt*.16+')'],[.43,'rgba(32,47,40,'+silt*.49+')'],
+    [1,'rgba(14,28,26,'+silt*.78+')']
+  ]);
+  ctx.fillRect(90,65,1020,520);
   ctx.globalCompositeOperation = 'screen';
   // Soft caustic pools drift through the water without a hard beam silhouette.
   for (let i=0;i<3;i++) {
