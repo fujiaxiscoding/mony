@@ -302,6 +302,14 @@ function frame(now) {
   else lastFrame = null;
 }
 
+// Safari can extend a selection from nearby text into the canvas.
+document.addEventListener('selectstart',event => event.preventDefault(),true);
+document.addEventListener('contextmenu',event => event.preventDefault(),true);
+document.addEventListener('selectionchange',() => {
+  const selection=window.getSelection();
+  if(selection && !selection.isCollapsed) selection.removeAllRanges();
+});
+
 function endPointer(event) {
   if (event.pointerId !== pointer) return;
   pointer = null;
@@ -321,8 +329,6 @@ for (const surface of [canvas,hold]) {
     requestFrame();
   });
   for(const type of ['pointerup','pointercancel','lostpointercapture']) surface.addEventListener(type,endPointer);
-  surface.addEventListener('contextmenu',event => event.preventDefault());
-  surface.addEventListener('selectstart',event => event.preventDefault());
   surface.addEventListener('touchstart',event => {
     // WebKit can start text selection unless the native touch itself is canceled.
     event.preventDefault();

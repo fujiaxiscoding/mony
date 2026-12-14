@@ -238,3 +238,8 @@ The attached iPhone screenshot showed a native selection overlay.
 > 而且特别糊
 
 Outcome: Canceled native mobile touch selection on the artwork, handled touch release and cancel, and increased the canvas pixel density on high-resolution displays. Checked the module syntax and push result. Physical iPhone retesting remains pending.
+
+### Prompt 40
+> 会选中放大
+
+Outcome: Confirmed the previous release was on GitHub Pages. Extended the Safari selection and callout guards across the installation page because the selection was anchoring to the sound control. Kept native page zoom available.
