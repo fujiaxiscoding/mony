@@ -258,3 +258,8 @@ Outcome: Replaced the narrow landscape layout with a full-viewport scene. Restyl
 > 字体太丑了啊 改回去啊！ 不要进度条！！这个还是会挡住！！再改 sound提示就行不要改的可以触及
 
 Outcome: Restored the original serif styling, removed the indicator, placed the controls below the canvas, and kept the sound toggle separate from the listening suggestion.
+
+### Prompt 44
+> 现在这个水能不能一开始 更模糊一点 然后才慢慢看清里面东西
+
+Outcome: Added depth-dependent sediment blur and haze, with clarity increasing before the tide has moved far. The effect reverses as the tide returns and has a Canvas fallback.

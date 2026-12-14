@@ -1,6 +1,6 @@
 import { random, dot, line } from './city.js';
 import { makeFragments } from './fragments.js';
-import { makeWater } from './water.js';
+import { makeWater } from './water.js?v=7';
 import { makeSound } from './sound.js';
 
 const canvas = document.querySelector('canvas');
@@ -10,6 +10,10 @@ const ctx = canvas.getContext('2d', { alpha: false });
 const paintFragments = makeFragments();
 const scene = document.createElement('canvas');
 const sceneInk = scene.getContext('2d');
+const mistPlate = document.createElement('canvas');
+mistPlate.width=108;
+mistPlate.height=60;
+const mistInk=mistPlate.getContext('2d');
 const WIDTH = 1200, HEIGHT = 660;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const lowPower = (navigator.hardwareConcurrency || 8) < 5 || navigator.connection?.saveData;
@@ -102,7 +106,7 @@ function draw() {
     for(const speck of particles) {
       const x=155+(speck.x*.9+t*speck.speed*.5)%879+Math.sin(t*.22+speck.y*.012)*8;
       const y=116+(speck.y+t*speck.speed*.45)%418+Math.cos(t*.18+x*.01)*3;
-      const level=HEIGHT*(.12+.825*ease(0,1,p));
+      const level=HEIGHT*(.12+.825*ease(.12,1,p));
       const opacity=ease(level+6,level+43,y)*ease(126,180,x)*(1-ease(1010,1055,x));
       if(opacity>.01) dot(ctx,x,y,speck.radius,'rgba(187,211,193,'+speck.alpha*opacity*.56+')');
     }
@@ -115,9 +119,9 @@ function draw() {
 function drawCanvasWater() {
   const p = memoryProgress;
   const t = motion.matches ? 0 : elapsed;
-  const clear = ease(0,.91,p);
+  const clear = ease(.025,.58,p);
   const warmth = ease(.14,.91,p);
-  const waterline = 105+496*ease(.025,1,p);
+  const waterline = 105+496*ease(.12,1,p);
   ctx.fillStyle = '#000';
   ctx.fillRect(0,0,WIDTH,HEIGHT);
 
@@ -151,7 +155,15 @@ function drawCanvasWater() {
   ctx.fillRect(60,35,1080,570);
   ctx.globalAlpha = 1;
 
+  if(clear<1) {
+    mistInk.clearRect(0,0,mistPlate.width,mistPlate.height);
+    mistInk.drawImage(scene,0,0,mistPlate.width,mistPlate.height);
+    ctx.globalAlpha=1-clear;
+    ctx.drawImage(mistPlate,0,0,WIDTH,HEIGHT);
+  }
+  ctx.globalAlpha=clear;
   ctx.drawImage(scene,0,0,WIDTH,HEIGHT);
+  ctx.globalAlpha=1;
   // Behind the meniscus, short bands displace only the submerged geometry.
   const wave = x => waterline + 8*Math.sin(x*.008+t*.28) + 2*Math.sin(x*.026-t*.33);
   ctx.save();
@@ -163,7 +175,7 @@ function drawCanvasWater() {
   ctx.closePath();
   ctx.clip();
   const px=scene.height/HEIGHT;
-  ctx.globalAlpha=.63;
+  ctx.globalAlpha=.63*clear;
   for(let y=Math.max(60,Math.floor(waterline-12));y<576;y+=6) {
     const shift=Math.sin(y*.112+t*.74)*2.25+Math.sin(y*.036-t*.51)*1.65;
     ctx.drawImage(scene,0,y*px,scene.width,6*px,shift,y,WIDTH,6);

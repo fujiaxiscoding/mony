@@ -44,7 +44,7 @@ float outline(vec2 p) {
 }
 float waterHeight(float x,float level) {
   float swell=.014*(pulse(x,waveA)+pulse(x,waveB))+.013*sin(10.*x-time*.49)+.006*sin(21.*x+time*.34);
-  return mix(.12,.945,smoothstep(0.,1.,level))+swell
+  return mix(.12,.945,smoothstep(.12,1.,level))+swell
        +.004*sin(42.*x-time*.61+.7*sin(16.*x+time*.3));
 }
 void main() {
@@ -67,7 +67,22 @@ void main() {
   float meniscus=exp(-abs(depth)*120.);
   vec2 bent=uv-normal*roll*.012+refraction*submerged;
   bent.y+=.009*meniscus*(.25+.75*wake);
+  float haze=(1.-smoothstep(.025,.58,tide))*submerged;
   vec4 plate=texture2D(city,bent);
+  // Suspended sediment scatters light over a wider area deeper in the water.
+  if(haze>.004) {
+    vec2 spread=vec2(.012,.022)*haze*(.82+.52*smoothstep(0.,.65,depth));
+    vec4 diffuse=plate*.12;
+    diffuse+=.14*(texture2D(city,bent+vec2(spread.x,0.))
+                 +texture2D(city,bent-vec2(spread.x,0.))
+                 +texture2D(city,bent+vec2(0.,spread.y))
+                 +texture2D(city,bent-vec2(0.,spread.y)));
+    diffuse+=.08*(texture2D(city,bent+spread)
+                 +texture2D(city,bent-spread)
+                 +texture2D(city,bent+vec2(spread.x,-spread.y))
+                 +texture2D(city,bent+vec2(-spread.x,spread.y)));
+    plate=mix(plate,diffuse,haze);
+  }
   float luma=dot(plate.rgb,vec3(.27,.58,.15));
   vec3 air=vec3(.035,.041,.04)+vec3(.095,.083,.066)*
      exp(-length((uv-vec2(.36,.24))*vec2(2.6,2.2)));
@@ -76,12 +91,13 @@ void main() {
   drowned*=.85-.27*smoothstep(.01,.7,depth);
   drowned+=vec3(.025,.058,.055)*(.35+.65*swell);
   vec3 color=mix(base,drowned,submerged);
+  color=mix(color,vec3(.076,.123,.124)*(.8+.42*swell),haze*.46);
 
   // Fine intersecting folds give the light a shifting, broken focus.
   float folds=sin(uv.x*91.+uv.y*43.+swell*13.+time*.36)
              +sin(uv.x*46.-uv.y*62.+wake*8.-time*.26);
   float caustic=exp(-abs(folds)*6.);
-  color+=vec3(.091,.103,.081)*caustic*submerged*(.19+plate.a*.73)*wake;
+  color+=vec3(.091,.103,.081)*caustic*submerged*(.19+plate.a*.73)*wake*(1.-haze*.64);
   float wet=smoothstep(waterHeight(uv.x,afterTide)-.022,
                        waterHeight(uv.x,afterTide)+.012,uv.y)*(1.-submerged);
   float mineral=noise(bent*vec2(95.,170.));
