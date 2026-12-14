@@ -18,3 +18,4 @@
 - [x] **Exhibit label.** “About the work” expands inside the installation to show Jiaxi Fu, the medium, and a curatorial note about Codex and vibe coding.
 - [x] **Static deployment.** The museum and installation use relative asset paths and require no build system. The installation was pushed to GitHub `main` in commit `52d636a`.
 - [x] **Mobile touch handling and sharper canvas.** The artwork cancels iOS’s native long-press selection, handles touch end and cancellation, and uses up to 3× pixel density within a capped render width.
+- [x] **Landscape viewing.** A portrait hint recommends turning the phone. Short landscape viewports show the artwork next to its controls, with a brief reframe on orientation change and support for reduced motion.

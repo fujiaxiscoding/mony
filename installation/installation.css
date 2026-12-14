@@ -59,15 +59,33 @@ button { background: none; border: 0; cursor: pointer; }
 .title { font-size: clamp(1.85rem, 4.2vw, 3.5rem); line-height: 1.1; font-style: italic; }
 #instruction { color: #b6afa3; }
 :focus-visible { outline: 1px solid #eee8df; outline-offset: 3px; }
-@media (max-width: 600px) and (orientation: portrait) {
-  main { gap: 24px; }
+.rotation-hint {
+  display: none;
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  font-size: .8rem;
+  color: #b6afa3;
+}
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 760px) {
+  main { gap: 16px; }
+  .rotation-hint { display: block; }
   canvas { width: 100%; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
-  main { gap: 0; padding: 36px 0 10px; }
-  canvas { width: min(84vw, 124svh); }
-  .title { font-size: 1.65rem; }
-  .hold { padding: 3px 12px 8px; }
+  main {
+    grid-template-columns: minmax(0, 2.5fr) minmax(9rem, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 0 8px;
+    padding: max(48px, calc(env(safe-area-inset-top) + 44px)) max(10px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+  canvas { width: min(100%, calc((100svh - 98px) * 1.818)); }
+  .title { font-size: clamp(1.15rem, 3vw, 1.65rem); }
+  .hold { padding: 8px 4px 12px; }
+  #instruction { font-size: .875rem; }
+  .exhibit-label { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { main { animation: none; } }
 

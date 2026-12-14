@@ -404,3 +404,15 @@ soundToggle.addEventListener('click', () => {
 
 new ResizeObserver(resize).observe(canvas);
 resize();
+
+const landscape=matchMedia('(orientation: landscape)');
+landscape.addEventListener('change',()=>{
+  if(motion.matches) return;
+  canvas.getAnimations().forEach(animation=>animation.cancel());
+  // Reframe the live scene without replacing it or resetting its tide.
+  canvas.animate([
+    {transform:'scale(.91,.96)',opacity:.7},
+    {transform:'scale(1.015,1)',opacity:1,offset:.73},
+    {transform:'scale(1)',opacity:1}
+  ],{duration:620,easing:'cubic-bezier(.2,.72,.24,1)'});
+});

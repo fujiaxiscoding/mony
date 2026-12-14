@@ -243,3 +243,8 @@ Outcome: Canceled native mobile touch selection on the artwork, handled touch re
 > 会选中放大
 
 Outcome: Confirmed the previous release was on GitHub Pages. Extended the Safari selection and callout guards across the installation page because the selection was anchoring to the sound control. Kept native page zoom available.
+
+### Prompt 41
+> 能不能做一个 让大家把手机放横屏最佳观看 然后这个就流到横屏？（能detect手机角度吗？一起流动？）
+
+Outcome: Added a portrait viewing hint and a landscape layout with the scene and instructions side by side. Orientation changes animate the existing canvas without restarting the tide, subject to the reduced-motion preference.
