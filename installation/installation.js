@@ -35,6 +35,7 @@ function disturb(sign) {
   ripples.push(oldest);
 }
 let pointer = null;
+let finger = null;
 let key = null;
 let elapsed = 0;
 let activity = 0;
@@ -79,7 +80,7 @@ function chamber(context, inset = 0) {
 }
 
 function resize() {
-  const dpr = Math.min(devicePixelRatio || 1, lowPower ? 1 : 1.5);
+  const dpr = Math.min(devicePixelRatio || 1, 3, 2200 / Math.max(1, canvas.clientWidth));
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
   canvas.width = Math.max(1,Math.round(width*dpr));
@@ -274,7 +275,7 @@ function requestFrame() {
 
 function frame(now) {
   frameId = 0;
-  const held = pointer !== null || key !== null;
+  const held = pointer !== null || finger !== null || key !== null;
   const dt = lastFrame === null ? 0 : Math.min((now-lastFrame)/1000,.08);
   if (lowPower && lastFrame !== null && now-lastFrame < 29) {
     requestFrame();
@@ -310,7 +311,7 @@ function endPointer(event) {
 
 for (const surface of [canvas,hold]) {
   surface.addEventListener('pointerdown',event => {
-    if (event.button !== 0 || pointer !== null || !event.isPrimary) return;
+    if (event.pointerType === 'touch' || event.button !== 0 || pointer !== null || !event.isPrimary) return;
     event.preventDefault();
     pointer = event.pointerId;
     const bounds=canvas.getBoundingClientRect();
@@ -321,6 +322,26 @@ for (const surface of [canvas,hold]) {
   });
   for(const type of ['pointerup','pointercancel','lostpointercapture']) surface.addEventListener(type,endPointer);
   surface.addEventListener('contextmenu',event => event.preventDefault());
+  surface.addEventListener('selectstart',event => event.preventDefault());
+  surface.addEventListener('touchstart',event => {
+    // WebKit can start text selection unless the native touch itself is canceled.
+    event.preventDefault();
+    if(finger !== null || pointer !== null) return;
+    const touch=event.changedTouches[0];
+    finger=touch.identifier;
+    const bounds=canvas.getBoundingClientRect();
+    contactX=surface===canvas ? (touch.clientX-bounds.left)/bounds.width : .5;
+    disturb(1);
+    requestFrame();
+  },{passive:false});
+}
+for(const type of ['touchend','touchcancel']) {
+  window.addEventListener(type,event => {
+    if(finger === null || !Array.from(event.changedTouches).some(touch=>touch.identifier===finger)) return;
+    finger=null;
+    disturb(-.62);
+    requestFrame();
+  });
 }
 hold.addEventListener('keydown', event => {
   if (!['Space','Enter'].includes(event.code) || event.altKey || event.metaKey || event.ctrlKey) return;
@@ -339,7 +360,7 @@ window.addEventListener('keyup', event => {
   requestFrame();
 });
 hold.addEventListener('blur', () => { key=null; requestFrame(); });
-function release() { pointer=null; key=null; requestFrame(); }
+function release() { pointer=null; finger=null; key=null; requestFrame(); }
 window.addEventListener('blur',release);
 function showSoundState(label) {
   soundToggle.textContent=label;

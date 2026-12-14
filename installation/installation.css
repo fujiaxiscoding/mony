@@ -74,3 +74,11 @@ button { background: none; border: 0; cursor: pointer; }
 .exhibit-label { width: min(48ch, calc(100% - 40px)); margin: 4px auto 0; }
 .exhibit-label summary { width: fit-content; margin: 0 auto; color: #b6afa3; cursor: pointer; padding: 10px 0; }
 .exhibit-label p { line-height: 1.6; overflow-wrap: anywhere; }
+
+
+/* Keep iOS callouts and selection handles out of the artwork controls. */
+canvas, .hold, .hold *, .back, .sound, .exhibit-label summary {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

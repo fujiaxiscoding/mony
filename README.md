@@ -1,50 +1,57 @@
 # MONY — Museum of New York
 
-A speculative, mobile-first museum website. In the year 2140, MONY exhibits four everyday objects from 2026 New York, recovered from beneath New York Bay: an office access badge, a laundromat receipt, an amusement-park fun card and a MetroCard.
+MONY is a speculative museum website set in 2140. It looks back at early twenty-first-century New York through four everyday objects recovered from beneath New York Bay. Its interactive installation, *An Ordinary Day, c. 2026*, brings four fragments of the city briefly back into view and earshot.
 
-Live site: **https://fujiaxiscoding.github.io/mony/**
+[Visit MONY](https://fujiaxiscoding.github.io/mony/) · [Open the installation](https://fujiaxiscoding.github.io/mony/installation/)
 
-| Page | URL | QR |
-|---|---|---|
-| Entrance, preface, collection | `/` | `qr/mony-home.png` |
-| obj.01 Employee Access Badge | `/01/` | `qr/mony-01-badge.png` |
-| obj.02 Laundry Receipt | `/02/` | `qr/mony-02-receipt.png` |
-| obj.03 Fun Card | `/03/` | `qr/mony-03-fun-card.png` |
-| obj.04 MetroCard | `/04/` | `qr/mony-04-metrocard.png` |
+## Getting Started
 
-A printable sheet of every QR code is at `/qr/` (open it, then print).
+The site uses HTML, CSS, JavaScript, Canvas, WebGL, and Web Audio. Python is needed only for the commands below. The website itself requires no dependencies or build step.
 
-## Run it locally
+From the repository root, run:
 
-Plain HTML, CSS and a little JavaScript. No build step, no dependencies.
-
-```bash
-cd mony
+```sh
 python3 -m http.server 8000
-# open http://localhost:8000
 ```
 
-Or in Cursor: install the "Live Server" extension, right-click `index.html` → "Open with Live Server".
+Open [http://localhost:8000/](http://localhost:8000/). Select a numbered hotspot to inspect an artifact. In the installation, press and hold the artwork or its title, or focus the title and hold Space or Enter. Release to let the city submerge again. Use the upper-right control to enable sound.
 
-To test on your phone, run the server, find your computer's local IP (e.g. `192.168.1.20`) and open `http://192.168.1.20:8000` on a phone on the same Wi-Fi.
+### Pages
 
-## Project structure
+| Page | Local path |
+| --- | --- |
+| Museum entrance, preface, and collection | `/` |
+| An Ordinary Day, c. 2026 | `/installation/` |
+| Employee Access Badge | `/01/` |
+| Laundry Receipt | `/02/` |
+| Fun Card | `/03/` |
+| MetroCard | `/04/` |
+| Printable QR sheet | `/qr/` |
 
-```
-index.html              Entrance (arch + 2026), preface, the collection, About card, 01–04 index
-01/index.html           obj.01 Employee Access Badge
-02/index.html           obj.02 Laundry Receipt
-03/index.html           obj.03 Fun Card
-04/index.html           obj.04 MetroCard
-assets/css/site.css     Shared rules: resets, [hidden], wider-screen layout
-assets/js/exhibit.js    Tap-to-inspect: numbered points zoom into the photo and show a conservation note
-assets/img/             Object photos, the Lower Manhattan aerial, MONY logo (ivory), favicon
-qr/                     QR codes (PNG + SVG) and a printable sheet
-tools/make_qr.py        Regenerates the QR codes
-.nojekyll               Tells GitHub Pages to serve files as-is
-```
+### Full feature list
 
-Each page keeps its own `<style>` block (animations, hover states, hotspot zoom positions) plus inline styles copied from the original Claude Design canvas. Editing text is just editing the HTML.
+- Responsive museum entrance with an arch, a dimmed city photograph, a preface, and an object index.
+- Four object pages with photographs, descriptions, curator’s notes, and tap-to-zoom inspection with Next and reset controls.
+- Clickable installation still between the preface and the artifact collection.
+- Reversible tide controlled by mouse, touch, or keyboard, with a reduced-motion mode. The touch surface suppresses native selection, and the canvas uses up to 3× pixel density within a capped render width.
+- Four independently moving fragments, animated windows, washer drums, a Wonder Wheel, and a subway train.
+- Water refraction, ripples, wet materials, and puddle reflections, with a Canvas fallback and points of light that form “New York 2026.”
+- Opt-in spatial sound built from four bundled field recordings with tide-dependent filtering.
+- Expandable exhibition label with the artist, medium, and curatorial description.
+- QR codes for the home page and each artifact, a printable sheet, and a Python generator.
+
+See [FEATURES.md](FEATURES.md) for component details and [PROMPT_LOG.md](PROMPT_LOG.md) for the design and development record.
+
+## Project Structure
+
+- `index.html` contains the museum entrance and exhibition index.
+- `01/`–`04/` contain the artifact pages. Shared museum styles and inspection controls live in `assets/`.
+- `installation/` contains the artwork, rendering code, sound mixer, and local audio assets.
+- `qr/` contains the printable QR sheet and assets. `tools/make_qr.py` regenerates the codes.
+
+## Verification
+
+The Claude handoff reports checking the initial site with Playwright at 390 px and 1280 px and decoding all five QR codes with OpenCV. Codex checked the installation at 390 px, 768 px, and 1280 px during development and verified browser interaction, tide reversal, and audio loading and toggling. Physical exhibit audio calibration remains outstanding.
 
 ## Common edits
 
@@ -75,4 +82,6 @@ python3 tools/make_qr.py https://your-new-address/
 
 ## Credits
 
-Concept, writing, objects and art direction: Jiaxi Fu. Built with Claude.
+Jiaxi Fu developed the concept, writing, objects, and art direction. The initial museum was prototyped with Claude Design. The installation was developed with Codex as a contemporary interpretation of early twenty-first-century vibe coding.
+
+The four field recordings are CC0. See [audio credits](installation/audio/CREDITS.txt) for creators, recording locations, and sources.
