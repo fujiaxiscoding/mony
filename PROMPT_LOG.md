@@ -253,3 +253,8 @@ Outcome: Added a portrait viewing hint and a landscape layout with the scene and
 > 太小了 全屏 那个字 换一个突出的字体或者换个颜色 然后sound on for best experience放在一起
 
 Outcome: Replaced the narrow landscape layout with a full-viewport scene. Restyled the title as bold pale-teal type and grouped the hold and sound controls at the bottom.
+
+### Prompt 43
+> 字体太丑了啊 改回去啊！ 不要进度条！！这个还是会挡住！！再改 sound提示就行不要改的可以触及
+
+Outcome: Restored the original serif styling, removed the indicator, placed the controls below the canvas, and kept the sound toggle separate from the listening suggestion.
