@@ -379,7 +379,7 @@ async function applySound() {
     if(audioEnabled) sound ??= makeSound();
     sound?.setScene(memoryProgress,travel,motion.matches);
     await sound?.setEnabled(audioEnabled && !document.hidden);
-    if(change===soundChange) showSoundState(audioEnabled ? 'Sound on' : 'Sound off');
+    if(change===soundChange) showSoundState(audioEnabled ? 'Sound on · Turn off' : 'Sound on for best experience');
   } catch {
     if(change!==soundChange) return;
     audioEnabled=false;
@@ -398,7 +398,7 @@ document.addEventListener('visibilitychange', () => {
 motion.addEventListener('change',requestFrame);
 soundToggle.addEventListener('click', () => {
   audioEnabled=!audioEnabled;
-  showSoundState(audioEnabled ? 'Opening sound…' : 'Sound off');
+  showSoundState(audioEnabled ? 'Opening sound…' : 'Sound on for best experience');
   applySound();
 });
 

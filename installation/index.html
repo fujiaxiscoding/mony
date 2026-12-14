@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <title>An Ordinary Day, c. 2026 — MONY</title>
   <link rel="icon" href="../assets/img/favicon.png">
-  <link rel="stylesheet" href="installation.css?v=4">
+  <link rel="stylesheet" href="installation.css?v=5">
   <style>
     html, body, body * {
       -webkit-user-select: none;
@@ -14,18 +14,20 @@
       -webkit-touch-callout: none;
     }
   </style>
-  <script type="module" src="installation.js?v=4"></script>
+  <script type="module" src="installation.js?v=5"></script>
 </head>
 <body>
   <a class="back" href="../#installation">(Return to exhibition)</a>
-  <button class="sound" type="button" aria-pressed="false">Sound off</button>
   <main aria-label="An Ordinary Day, c. 2026">
     <p class="rotation-hint">Turn your phone sideways for the best view.</p>
     <canvas width="1200" height="660" role="img" aria-label="A suspended glass chamber containing a miniature New York: the old Citi offices, Susan Laundromat, Coney Island’s Wonder Wheel, and a cutaway of South Ferry station."></canvas>
-    <button class="hold" type="button" aria-describedby="instruction">
-      <span class="title">An Ordinary Day, c. 2026</span>
-      <span id="instruction">Press and hold to reveal the city.</span>
-    </button>
+    <div class="viewing-controls">
+      <h1 class="title">An Ordinary Day, c. 2026</h1>
+      <div class="viewing-actions">
+        <button class="hold" type="button">Press and hold to reveal the city</button>
+        <button class="sound" type="button" aria-pressed="false">Sound on for best experience</button>
+      </div>
+    </div>
     <details class="exhibit-label">
       <summary>About the work</summary>
       <p><strong>Jiaxi Fu</strong><br>Interactive web installation with real-time animation and field recordings<br>Museum of New York · 2140</p>

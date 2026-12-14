@@ -248,3 +248,8 @@ Outcome: Confirmed the previous release was on GitHub Pages. Extended the Safari
 > 能不能做一个 让大家把手机放横屏最佳观看 然后这个就流到横屏？（能detect手机角度吗？一起流动？）
 
 Outcome: Added a portrait viewing hint and a landscape layout with the scene and instructions side by side. Orientation changes animate the existing canvas without restarting the tide, subject to the reduced-motion preference.
+
+### Prompt 42
+> 太小了 全屏 那个字 换一个突出的字体或者换个颜色 然后sound on for best experience放在一起
+
+Outcome: Replaced the narrow landscape layout with a full-viewport scene. Restyled the title as bold pale-teal type and grouped the hold and sound controls at the bottom.

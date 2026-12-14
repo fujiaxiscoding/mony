@@ -14,7 +14,7 @@ From the repository root, run:
 python3 -m http.server 8000
 ```
 
-Open [http://localhost:8000/](http://localhost:8000/). Select a numbered hotspot to inspect an artifact. In the installation, press and hold the artwork or its title, or focus the title and hold Space or Enter. Release to let the city submerge again. Use the upper-right control to enable sound.
+Open [http://localhost:8000/](http://localhost:8000/). Select a numbered hotspot to inspect an artifact. In the installation, press and hold the artwork or the hold control, or focus the hold control and hold Space or Enter. Release to let the city submerge again. Use the upper-right control to enable sound.
 
 ### Pages
 
@@ -35,7 +35,7 @@ Open [http://localhost:8000/](http://localhost:8000/). Select a numbered hotspot
 - Clickable installation still between the preface and the artifact collection.
 - Reversible tide controlled by mouse, touch, or keyboard, with a reduced-motion mode. The touch surface suppresses native selection, and the canvas uses up to 3× pixel density within a capped render width.
 - Four independently moving fragments, animated windows, washer drums, a Wonder Wheel, and a subway train.
-- A portrait viewing hint and an automatic side-by-side landscape layout on short screens.
+- A portrait viewing hint and an automatic full-viewport landscape layout on short screens.
 - Water refraction, ripples, wet materials, and puddle reflections, with a Canvas fallback and points of light that form “New York 2026.”
 - Opt-in spatial sound built from four bundled field recordings with tide-dependent filtering.
 - Expandable exhibition label with the artist, medium, and curatorial description.
