@@ -86,3 +86,7 @@ python3 tools/make_qr.py https://your-new-address/
 Jiaxi Fu developed the concept, writing, objects, and art direction. The initial museum was prototyped with Claude Design. The installation was developed with Codex as a contemporary interpretation of early twenty-first-century vibe coding.
 
 The four field recordings are CC0. See [audio credits](installation/audio/CREDITS.txt) for creators, recording locations, and sources.
+
+## Music
+
+Background music on the home and object pages: “Melancholic Music” by Migfus20, https://freesound.org/s/658125, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Re-encoded to 112 kbps MP3 at `assets/audio/melancholic-music.mp3`. It starts when the visitor enters from the prologue, can be stopped with the round sound button, and fades out while the Immersive Art Installation is on screen.

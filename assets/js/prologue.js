@@ -11,6 +11,7 @@
 
   var html = document.documentElement;
   html.style.overflow = 'hidden';
+  html.classList.add('prologue-on');
   var stage = 'notice', clockAt = 0, lastFocus = null;
   function all(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
   function one(sel) { return root.querySelector(sel); }
@@ -96,6 +97,7 @@
     one('[data-p="label"]').setAttribute('aria-label', p[2]);
     lastFocus = trigger;
     panel.hidden = false;
+    html.classList.add('panel-open');
     var c = panel.querySelector('[aria-label="Close"]');
     if (c) c.focus();
   }
@@ -103,15 +105,17 @@
   function leave() {
     try { sessionStorage.setItem('mony-prologue', '1'); } catch (e) {}
     html.style.overflow = '';
+    html.classList.remove('prologue-on', 'panel-open');
     root.parentNode.removeChild(root);
     window.scrollTo(0, 0);
   }
 
   var act = {
-    toClock: function () { show('clock'); },
+    toClock: function () { if (window.MONY_MUSIC) window.MONY_MUSIC.start(); show('clock'); },
+    toClockQuiet: function () { if (window.MONY_MUSIC) window.MONY_MUSIC.off(); show('clock'); },
     toText: function () { show('text'); },
-    replay: function () { panel.hidden = true; flood.hidden = true; show('notice'); },
-    closePanel: function () { panel.hidden = true; back(); },
+    replay: function () { panel.hidden = true; html.classList.remove('panel-open'); flood.hidden = true; show('notice'); },
+    closePanel: function () { panel.hidden = true; html.classList.remove('panel-open'); back(); },
     closeFlood: function () { flood.hidden = true; back(); },
     enter: leave,
     skip: leave
