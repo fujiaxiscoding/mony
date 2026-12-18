@@ -37,14 +37,55 @@
   }
 
   var P = {
-    openShirts: ['assets/img/p-shirts.jpg', 'Domestic life · 2140', 'Bio-self-cleaning shirts', 'A figure wrapped in a textured, plant-like fabric, standing between two glowing hourglasses'],
-    openSuper: ['assets/img/p-super.jpg', 'Work · 2140', 'Superintelligence-managed financial systems', 'A woman working at a desk surrounded by floating holographic data screens'],
-    openVR: ['assets/img/p-vr.jpg', 'Recreation · 2140', 'Immersive sensory experiences', 'A woman looking upward through a glowing transparent visor'],
-    openTransit: ['assets/img/p-transit.jpg', 'Transportation · 2140', 'Aerial and elevated transit', 'A sleek train with glowing orange windows gliding over water through a misty city'],
-    openOld: ['assets/img/p-installation.jpg', 'New York · 2026', 'An office tower, the Wonder Wheel, a laundromat and South Ferry station', 'Model of New York in 2026: an office building, the Wonder Wheel, Susan Laundromat and South Ferry subway station on a dark floor'],
-    openVenice: ['assets/img/lower-manhattan.jpg', 'Former New York City', 'Lower Manhattan, before the water', 'Aerial view of Lower Manhattan at golden hour, with towers crowding the southern tip of the island']
+    shirts: ['assets/img/p-shirts.jpg', 'Domestic life · 2140', 'Bio-self-cleaning shirts', 'A figure wrapped in a textured, plant-like fabric, standing between two glowing hourglasses'],
+    sup: ['assets/img/p-super.jpg', 'Work · 2140', 'Superintelligence-managed financial systems', 'A woman working at a desk surrounded by floating holographic data screens'],
+    vr: ['assets/img/p-vr.jpg', 'Recreation · 2140', 'Immersive sensory experiences', 'A woman looking upward through a glowing transparent visor'],
+    transit: ['assets/img/p-transit.jpg', 'Transportation · 2140', 'Aerial and elevated transit', 'A sleek train with glowing orange windows gliding over water through a misty city'],
+    old: ['assets/img/p-installation.jpg', 'New York · 2026', 'An office tower, the Wonder Wheel, a laundromat and South Ferry station', 'Model of New York in 2026: an office building, the Wonder Wheel, Susan Laundromat and South Ferry subway station on a dark floor'],
+    venice: ['assets/img/lower-manhattan.jpg', 'Former New York City', 'Lower Manhattan, before the water', 'Aerial view of Lower Manhattan at golden hour, with towers crowding the southern tip of the island']
   };
-  var panel = one('[data-panel]'), flood = one('[data-flood]');
+  var panel = one('[data-panel]'), flood = one('[data-flood]'), peek = one('[data-peek]'), floodFull = one('[data-flood-full]');
+  function canHover() { try { return window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) { return false; } }
+  function place(x, y) {
+    var W = window.innerWidth, H = window.innerHeight, w = 340, h = 300;
+    var lx = x + 24; if (lx + w > W - 16) lx = x - w - 24; if (lx < 16) lx = 16;
+    var ty = Math.max(16, Math.min(y - h / 2, H - h - 16));
+    peek.firstElementChild.style.left = Math.round(lx) + 'px';
+    peek.firstElementChild.style.top = Math.round(ty) + 'px';
+  }
+  function showPeek(k, x, y) {
+    if (k === 'flood') { floodFull.hidden = true; flood.style.pointerEvents = 'none'; flood.firstElementChild.style.pointerEvents = 'none'; flood.hidden = false; return; }
+    var p = P[k];
+    var img = peek.querySelector('[data-k="img"]');
+    if (img.getAttribute('src') !== p[0]) img.src = p[0];
+    img.alt = p[3];
+    peek.querySelector('[data-k="kicker"]').textContent = p[1];
+    peek.querySelector('[data-k="title"]').textContent = p[2];
+    place(x, y);
+    peek.hidden = false;
+  }
+  function hidePeek() {
+    peek.hidden = true;
+    if (!flood.hidden && floodFull.hidden) flood.hidden = true;
+  }
+  var hovering = null;
+  root.addEventListener('mouseover', function (e) {
+    var t = e.target.closest('[data-term]');
+    if (!t || t === hovering || !canHover()) return;
+    hovering = t; showPeek(t.getAttribute('data-term'), e.clientX, e.clientY);
+  });
+  root.addEventListener('mousemove', function (e) { if (hovering && !peek.hidden) place(e.clientX, e.clientY); });
+  root.addEventListener('mouseout', function (e) {
+    if (!hovering) return;
+    if (e.relatedTarget && hovering.contains(e.relatedTarget)) return;
+    hovering = null; hidePeek();
+  });
+  root.addEventListener('focusin', function (e) {
+    var t = e.target.closest && e.target.closest('[data-term]');
+    if (!t || t.getAttribute('data-term') === 'flood') return;
+    var r = t.getBoundingClientRect(); showPeek(t.getAttribute('data-term'), r.right, r.top + r.height / 2);
+  });
+  root.addEventListener('focusout', function (e) { if (e.target.closest && e.target.closest('[data-term]')) hidePeek(); });
 
   function openPanel(k, trigger) {
     var p = P[k];
@@ -71,19 +112,28 @@
     toText: function () { show('text'); },
     replay: function () { panel.hidden = true; flood.hidden = true; show('notice'); },
     closePanel: function () { panel.hidden = true; back(); },
-    openFlood: function (b) { lastFocus = b; flood.hidden = false; var s = flood.querySelector('[data-act="closeFlood"]'); if (s) s.focus(); },
     closeFlood: function () { flood.hidden = true; back(); },
     enter: leave,
     skip: leave
   };
 
   root.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-term]');
+    if (t) {
+      if (canHover() && e.detail !== 0) return;
+      var k = t.getAttribute('data-term');
+      peek.hidden = true; hovering = null;
+      if (k === 'flood') {
+        lastFocus = t; floodFull.hidden = false; flood.style.pointerEvents = 'auto'; flood.firstElementChild.style.pointerEvents = '';
+        flood.hidden = false; var sf = flood.querySelector('[data-act="closeFlood"]'); if (sf) sf.focus();
+      } else openPanel(k, t);
+      return;
+    }
     var b = e.target.closest('[data-act]');
     if (!b) return;
     var a = b.getAttribute('data-act');
     if (a === 'enter') e.preventDefault();
-    if (P[a]) openPanel(a, b);
-    else if (act[a]) act[a](b);
+    if (act[a]) act[a](b);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !root.parentNode) return;
