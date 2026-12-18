@@ -19,7 +19,7 @@ img{max-width:100%}
 .mony-sound-toast.show{opacity:1;transform:none}
 html.prologue-on .mony-sound{bottom:calc(20px + env(safe-area-inset-bottom))}
 html.prologue-on .mony-sound-toast{bottom:calc(27px + env(safe-area-inset-bottom))}
-html.panel-open .mony-sound,html.panel-open .mony-sound-toast{display:none}
+html.panel-open .mony-sound,html.panel-open .mony-sound-toast,html.notice-on .mony-sound{display:none}
 @media (prefers-reduced-motion: reduce){.mony-sound.is-on rect{animation:none}}
 /* wider screens: keep reading cards at a comfortable measure */
 @media (min-width: 768px) and (max-width: 899px){

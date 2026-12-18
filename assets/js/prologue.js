@@ -11,13 +11,14 @@
 
   var html = document.documentElement;
   html.style.overflow = 'hidden';
-  html.classList.add('prologue-on');
+  html.classList.add('prologue-on', 'notice-on');
   var stage = 'notice', clockAt = 0, lastFocus = null;
   function all(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
   function one(sel) { return root.querySelector(sel); }
 
   function show(s) {
     stage = s;
+    html.classList.toggle('notice-on', s === 'notice');
     all('[data-pstage]').forEach(function (el) { el.hidden = el.getAttribute('data-pstage') !== s; });
     root.scrollTop = 0;
     var sk = root.querySelector('[data-act="skip"]'); if (sk) sk.hidden = s === 'text';
@@ -105,7 +106,7 @@
   function leave() {
     try { sessionStorage.setItem('mony-prologue', '1'); } catch (e) {}
     html.style.overflow = '';
-    html.classList.remove('prologue-on', 'panel-open');
+    html.classList.remove('prologue-on', 'panel-open', 'notice-on');
     root.parentNode.removeChild(root);
     window.scrollTo(0, 0);
   }
