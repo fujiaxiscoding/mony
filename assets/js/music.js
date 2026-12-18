@@ -80,8 +80,8 @@
   }
 
   btn.addEventListener('click', function () {
-    if (pref === 'on' && !held) { pref = 'off'; put(KEY, 'off'); stop(); say('Music off'); }
-    else { pref = 'on'; put(KEY, 'on'); held = false; start(); say('Now playing: “Melancholic Music” by Migfus20'); }
+    if (pref === 'on' && !held) { pref = 'off'; put(KEY, 'off'); stop(); }
+    else { pref = 'on'; put(KEY, 'on'); held = false; start(); }
     render();
   });
 
@@ -100,7 +100,7 @@
 
   // The prologue calls these from its buttons (a click, so the browser allows sound).
   window.MONY_MUSIC = {
-    start: function () { pref = 'on'; put(KEY, 'on'); render(); start(); say('Now playing: “Melancholic Music” by Migfus20'); },
+    start: function () { pref = 'on'; put(KEY, 'on'); render(); start(); },
     off: function () { pref = 'off'; put(KEY, 'off'); render(); stop(); }
   };
 
