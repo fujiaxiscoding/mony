@@ -6,7 +6,7 @@ img{max-width:100%}
 [hidden]{display:none!important}
 .idx{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
 /* wider screens: keep reading cards at a comfortable measure */
-@media (min-width: 768px){
+@media (min-width: 768px) and (max-width: 899px){
   #about, .card{max-width:720px;margin-left:auto!important;margin-right:auto!important}
   #hall .obj{max-width:460px}
   .idx > div{max-width:720px!important}
